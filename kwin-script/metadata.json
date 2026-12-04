@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Pristine"
+            }
+        ],
+        "Category": "Window Management",
+        "Description": "Diz ao gerenciador de memória do Pristine quais apps estão à vista, em segundo plano ou cobertos por outra janela.",
+        "EnabledByDefault": false,
+        "Icon": "preferences-system-windows",
+        "Id": "nextk-oomd-detector",
+        "License": "GPL-3.0-or-later",
+        "Name": "Pristine: detector de janelas",
+        "Version": "2.0"
+    },
+    "X-Plasma-API": "declarativescript",
+    "X-Plasma-MainScript": "ui/main.qml"
+}

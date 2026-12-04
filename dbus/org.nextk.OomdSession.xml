@@ -1,0 +1,25 @@
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!--
+  Interface do daemon de sessão do gerenciador de memória do Pristine.
+  Serviço:  org.nextk.OomdSession   (barramento de SESSÃO, um por usuário)
+  Objeto:   /org/nextk/OomdSession
+  Contrato detalhado: docs/CONTRATO-DBUS.md
+-->
+<node>
+  <interface name="org.nextk.OomdSession">
+    <!--
+      Report(windows): o estado COMPLETO das janelas, uma por linha: "pid TAB estado TAB nome".
+        estado: F (ativa) | V (à vista) | B (fora de vista: minimizada, coberta ou em outra área de trabalho)
+        nome:   identificador do app (arquivo .desktop; Wayland: app_id), sem TAB nem quebra de linha
+      Tudo o que não está no relatório deixou de existir. Reenviar o mesmo estado é permitido e deve
+      acontecer a cada 15 s (batimento): sem relatório por 60 s o daemon descarta o que sabe.
+    -->
+    <method name="Report">
+      <arg name="windows" type="s" direction="in"/>
+    </method>
+    <!-- Versão do contrato (1). -->
+    <property name="Version" type="u" access="read"/>
+  </interface>
+</node>
