@@ -66,16 +66,21 @@ Princípios (detalhes no contrato):
       daemon de sessão real (Rust) no teste de ponta a ponta do `smart-manager-core` e interpretado
       corretamente, junto com `pw-dump`, root e cgroups reais.
 - [x] Pacote Nix (`packages.<sistema>.kwin-script`) e `nix flake check`.
+- [x] **Ligado ao `Pristine`** (fase 4, [PR #1](https://github.com/Cristian-Willian-dos-Santos/Pristine/pull/1)):
+      o flake do `Pristine` usa este repositório como entrada (`smart-manager-open`, com o mesmo `nixpkgs`);
+      o módulo NixOS instala o pacote e habilita o plugin por `/etc/xdg/kwinrc`. Entra em **modo sombra**: o
+      daemon só registra o que congelaria, sem tocar em app nenhum.
 
 ### Em andamento
-- [ ] Integração com o sistema no repositório `pristine`: módulo NixOS que instala e liga o script,
-      configura os daemons e aplica sysctl/zram/*writeback*. **← trabalhando nisso agora**
+- [ ] **Exercitar o script dentro de um Plasma de verdade**, no primeiro boot do `Pristine` em modo sombra
+      (inclui conferir como o KWin trata a janela de um app congelado). **← aguardando a revisão e o merge do
+      [PR #1](https://github.com/Cristian-Willian-dos-Santos/Pristine/pull/1).**
 
 ### Cronograma
 | Fase | Conteúdo | Situação |
 |------|----------|----------|
 | 3 | Script do KWin e contrato D-Bus (este repositório) | **implementada**, falta validar numa sessão Plasma real |
-| 4 | Módulos NixOS no `pristine` | em andamento |
+| 4 | Módulos NixOS no `pristine` | **em revisão** ([PR #1](https://github.com/Cristian-Willian-dos-Santos/Pristine/pull/1)) |
 | 5 | Validação em sessão real: pings do KWin com apps congelados, janelas de apps em *sandbox*, múltiplos monitores | planejada |
 | 6 | Adaptadores GNOME/Hyprland/Sway sobre o mesmo contrato; tela bloqueada/desligada = tudo em segundo plano | planejada |
 
